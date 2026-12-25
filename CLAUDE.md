@@ -42,7 +42,8 @@ The codebase is plain JavaScript with JSDoc type annotations (not TypeScript). T
 ## Build
 
 Custom build script (`scripts/build.js`) using Vite produces:
+
 - `jgoboard.js` / `jgoboard.cjs` — unminified ESM/CJS full bundles
 - `jgoboard.umd.min.js` — minified UMD for CDN
 - Per-module bundles: `core`, `renderer`, `presets`, `sgf`, `player`
-- `.d.ts` type definitions generated via `vite-plugin-dts`
+- `.d.ts` type definitions generated from JSDoc with `tsc` (`tsconfig.json`)

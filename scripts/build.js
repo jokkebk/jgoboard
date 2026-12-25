@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 
 import { build } from 'vite';
+import { execFileSync } from 'child_process';
+import { createRequire } from 'module';
 import { resolve } from 'path';
-import dts from 'vite-plugin-dts';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 
@@ -10,6 +11,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const entry = resolve(__dirname, '../src/index.js');
 const tsconfigPath = resolve(__dirname, '../tsconfig.json');
+const distPath = resolve(__dirname, '../dist');
 const subpathEntries = [
   { name: 'core', entry: resolve(__dirname, '../src/core.js') },
   { name: 'renderer', entry: resolve(__dirname, '../src/renderer.js') },
@@ -57,6 +59,15 @@ async function buildSubpathBundles() {
   console.log('');
 }
 
+function buildTypes() {
+  console.log('🔨 Generating type definitions...');
+  const tsc = createRequire(import.meta.url).resolve('typescript/bin/tsc');
+  execFileSync(process.execPath, [tsc, '-p', tsconfigPath, '--outDir', distPath], {
+    stdio: 'inherit',
+  });
+  console.log('✅ Type definitions complete\n');
+}
+
 async function buildAll() {
   try {
     console.log('🔨 Building ESM + CJS (unminified)...');
@@ -90,18 +101,11 @@ async function buildAll() {
         emptyOutDir: true,
         outDir: 'dist',
       },
-      plugins: [
-        dts({
-          insertTypesEntry: true,
-          outDir: 'dist',
-          entryRoot: 'src',
-          include: ['src/**/*.js'],
-          tsconfigPath,
-        }),
-      ],
     });
 
     console.log('✅ ESM + CJS complete\n');
+
+    buildTypes();
 
     await buildSubpathBundles();
 
