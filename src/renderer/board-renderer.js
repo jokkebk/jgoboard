@@ -1159,9 +1159,9 @@ export class BoardRenderer {
     const ghostStone = this._ghostStone;
     const hasReplaceGhost = Boolean(
       ghostStone &&
-        ghostStone.replaceExisting &&
-        ghostStone.point &&
-        (!ghostStone.onlyWhenClear || frame.board.getStone(ghostStone.point) === STONE.CLEAR)
+      ghostStone.replaceExisting &&
+      ghostStone.point &&
+      (!ghostStone.onlyWhenClear || frame.board.getStone(ghostStone.point) === STONE.CLEAR)
     );
 
     const bounds = {
