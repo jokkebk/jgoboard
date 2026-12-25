@@ -1,6 +1,6 @@
 {
   "name": "jgoboard",
-  "version": "5.0.4",
+  "version": "5.0.5",
   "description": "jGoBoard javascript go board library",
   "type": "module",
   "main": "./dist/jgoboard.cjs",
