@@ -47,6 +47,17 @@ await renderer.whenReady();
 renderer.render();
 ```
 
+`createBoard` holds the game position and never touches the page; the place to draw goes to
+`createRenderer` (or `createPlayer`). Besides a selector it can be a DOM element, also one that
+is not in the document yet, or an existing `<canvas>`:
+
+```js
+const boardEl = document.createElement('div');
+const renderer = createRenderer(boardEl, { board, theme: 'kaya-medium' });
+
+document.body.append(boardEl);
+```
+
 ## Module Entry Points
 
 ```js
