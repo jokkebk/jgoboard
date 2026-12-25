@@ -98,6 +98,18 @@ board.setStone('D4', STONE.BLACK);
 
 Call `renderer.destroy()` on unmount, same as with the player.
 
+## Tailwind CSS
+
+jGoBoard works alongside Tailwind CSS (checked with 3.4 and 4.3). Preflight does not change how
+boards are drawn, how clicks map to intersections, or how the player looks.
+
+Preflight does make every `<canvas>` a block element, so `text-center` on the container no longer
+centers a board created with `createRenderer`. Use flex or grid instead:
+
+```html
+<div id="board" class="flex justify-center"></div>
+```
+
 ## Notes
 
 - Both `createPlayer` and `createRenderer` accept a CSS selector string or a DOM element as the first argument.
